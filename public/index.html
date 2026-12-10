@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huishoudboekje</title>
+<meta name="claude:search" content="Private household budget app to track income, fixed costs, savings goals and accounts. Enter amounts or import a bank statement and see on a dashboard what comes in, goes out and is left. Modern fintech style with a dark sidebar, white cards and lime accents. Also known as a budget planner.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="hb-token" content="__HB_TOKEN__">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side noprint">
+    <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#16161A" stroke-width="2.2" stroke-linecap="round"><path d="M5 5.5h9a5 5 0 0 1 0 10H9"/><path d="M5 5.5v13"/><path d="M9 11h6"/></svg></div>
+    <nav id="nav"></nav>
+    <button class="sidebtn" data-click="theme" id="themebtn"></button>
+  </aside>
+  <main class="main">
+    <header class="top">
+      <div><h1 id="ptitle"></h1><div class="sub" id="psub"></div></div>
+      <div class="actions"><span id="status" class="noprint"></span><span id="hdrx"></span><div id="booksw"></div><button class="iconbtn noprint" id="printbtn" data-click="print"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg></button></div>
+    </header>
+    <div id="app"></div>
+  </main>
+</div>
+<script src="locales/en.js"></script>
+<script src="locales/nl.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/core.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/budget.js"></script>
+<script src="js/goals.js"></script>
+<script src="js/planning.js"></script>
+<script src="js/import.js"></script>
+<script src="js/accounts.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/setup.js"></script>
+<script src="js/events.js"></script>
+</body>
+</html>

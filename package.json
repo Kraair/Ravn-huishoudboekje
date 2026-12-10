@@ -1,0 +1,100 @@
+{
+  "name": "huishoudboekje",
+  "productName": "Huishoudboekje",
+  "version": "1.0.0",
+  "description": "Private household budget app: budget, monthly overview, bank import, savings goals and debts. Runs entirely on your own computer, without internet. Available in English and Dutch.",
+  "main": "main.js",
+  "author": {
+    "name": "Huishoudboekje",
+    "email": "huishoudboekje@users.noreply.github.com"
+  },
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "server": "node server.js",
+    "dist": "electron-builder",
+    "dist:win": "electron-builder --win",
+    "dist:mac": "electron-builder --mac",
+    "dist:linux": "electron-builder --linux",
+    "check-locales": "node scripts/check-locales.js"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "nl.huishoudboekje.app",
+    "productName": "Huishoudboekje",
+    "artifactName": "Huishoudboekje-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.js",
+      "preload.js",
+      "server.js",
+      "public/**",
+      "build/icon.png"
+    ],
+    "directories": {
+      "buildResources": "build",
+      "output": "dist"
+    },
+    "mac": {
+      "category": "public.app-category.finance",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Huishoudboekje"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "deb",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "Office",
+      "synopsis": "Private household budget",
+      "maintainer": "Huishoudboekje <huishoudboekje@users.noreply.github.com>",
+      "executableName": "huishoudboekje"
+    },
+    "publish": null,
+    "dmg": {
+      "title": "Huishoudboekje"
+    },
+    "deb": {
+      "packageName": "huishoudboekje"
+    }
+  },
+  "homepage": "https://github.com/Kraair/Ravn-huishoudboekje"
+}

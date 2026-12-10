@@ -1,0 +1,73 @@
+name: Build installers
+
+# Builds installers for Mac, Windows, Linux and Chromebook.
+# Runs automatically on a version tag (e.g. v1.0.0) or by hand via Actions → "Build installers" → Run workflow.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            args: --mac
+          - os: windows-latest
+            args: --win
+          - os: ubuntu-latest
+            args: --linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install
+      - run: npx electron-builder ${{ matrix.args }} --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+      - uses: actions/upload-artifact@v4
+        with:
+          name: installers-${{ matrix.os }}
+          path: |
+            dist/*.dmg
+            dist/*.exe
+            dist/*.AppImage
+            dist/*.deb
+          if-no-files-found: error
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: installers
+          merge-multiple: true
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('build-{0}', github.run_number) }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && format('Huishoudboekje {0}', github.ref_name) || format('Test build {0}', github.run_number) }}
+          prerelease: ${{ !startsWith(github.ref, 'refs/tags/') }}
+          files: installers/*
+          body: |
+            ## Which file do I need?
+
+            | Computer | File |
+            |---|---|
+            | **Mac** (Apple silicon or Intel) | `Huishoudboekje-…-mac-universal.dmg` |
+            | **Windows** (most PCs) | `Huishoudboekje-…-win-x64.exe` |
+            | **Windows on ARM** (e.g. Snapdragon) | `Huishoudboekje-…-win-arm64.exe` |
+            | **Chromebook** with Intel/AMD | `Huishoudboekje-…-linux-amd64.deb` |
+            | **Chromebook** with ARM (MediaTek, Snapdragon) | `Huishoudboekje-…-linux-arm64.deb` |
+            | **Linux** | `.deb` or `.AppImage` |
+
+            The app is not signed. Mac: the first time, go to System Settings → Privacy & Security → "Open Anyway". Windows: "More info" → "Run anyway".
+
+            Nederlandse uitleg: zie [README.nl.md](https://github.com/${{ github.repository }}/blob/main/README.nl.md#installeren).

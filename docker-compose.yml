@@ -1,0 +1,17 @@
+name: huishoudboekje
+services:
+  app:
+    build: .
+    image: huishoudboekje:latest
+    container_name: huishoudboekje
+    restart: unless-stopped
+    ports:
+      # Only reachable from this computer.
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - huishoudboekje-data:/data
+      # Optional: a folder for backups, for example your Google Drive or NAS folder.
+      # Then choose /backups as the backup folder in the app.
+      # - /path/to/your/backup/folder:/backups
+volumes:
+  huishoudboekje-data:
