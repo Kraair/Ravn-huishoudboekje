@@ -1,11 +1,17 @@
 name: Build installers
 
 # Builds installers for Mac, Windows, Linux and Chromebook.
-# Runs automatically on a version tag (e.g. v1.0.0) or by hand via Actions → "Build installers" → Run workflow.
+# Runs automatically on a version tag (e.g. v0.0.1) or by hand via Actions → "Build installers" → Run workflow.
+# By hand: fill in a version (e.g. 0.0.1) to publish release v<version>; leave it empty for a test build.
 on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 0.0.1 (empty = test build)'
+        required: false
+        default: ''
 
 permissions:
   contents: write
@@ -45,6 +51,9 @@ jobs:
   release:
     needs: build
     runs-on: ubuntu-latest
+    env:
+      TAG: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || (inputs.version != '' && format('v{0}', inputs.version)) || format('build-{0}', github.run_number) }}
+      IS_RELEASE: ${{ startsWith(github.ref, 'refs/tags/') || inputs.version != '' }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -52,9 +61,10 @@ jobs:
           merge-multiple: true
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('build-{0}', github.run_number) }}
-          name: ${{ startsWith(github.ref, 'refs/tags/') && format('Huishoudboekje {0}', github.ref_name) || format('Test build {0}', github.run_number) }}
-          prerelease: ${{ !startsWith(github.ref, 'refs/tags/') }}
+          tag_name: ${{ env.TAG }}
+          target_commitish: ${{ github.sha }}
+          name: ${{ env.IS_RELEASE == 'true' && format('Huishoudboekje {0}', env.TAG) || format('Test build {0}', github.run_number) }}
+          prerelease: ${{ env.IS_RELEASE != 'true' }}
           files: installers/*
           body: |
             ## Which file do I need?
