@@ -1,7 +1,7 @@
 {
   "name": "huishoudboekje",
   "productName": "Huishoudboekje",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "description": "Private household budget app: budget, monthly overview, bank import, savings goals and debts. Runs entirely on your own computer, without internet. Available in English and Dutch.",
   "main": "main.js",
   "author": {

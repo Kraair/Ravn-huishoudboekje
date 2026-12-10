@@ -93,7 +93,7 @@ npm run check-locales  # check that all translations are complete
 Installers for all systems are built automatically by GitHub Actions when you push a version tag:
 
 ```bash
-git tag v1.0.0 && git push --tags
+git tag v0.0.1 && git push --tags
 ```
 
 `public/index.html` also works on its own in a browser, without installing anything. The data is then kept in the browser's storage.

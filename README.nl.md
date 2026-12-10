@@ -92,7 +92,7 @@ npm run server       # alleen de server, open daarna http://127.0.0.1:8765
 Installers voor alle drie de systemen worden automatisch gebouwd door GitHub Actions zodra je een versie-tag pusht:
 
 ```bash
-git tag v1.0.0 && git push --tags
+git tag v0.0.1 && git push --tags
 ```
 
 `public/index.html` werkt ook los in een browser, zonder installatie. De gegevens staan dan in de opslag van de browser.
